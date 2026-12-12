@@ -1,0 +1,139 @@
+:root {
+  --red: #d62839;
+  --red-dark: #a81d2b;
+  --red-soft: #fdecee;
+  --ink: #2a1c1d;
+  --muted: #7a6a6b;
+  --bg: #fffaf9;
+  --card: #ffffff;
+  --line: #f0dcdd;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+.hero {
+  background: var(--red);
+  color: #fff;
+  padding: 48px 20px 40px;
+  text-align: center;
+}
+.intro {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  opacity: 0.92;
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+  letter-spacing: -0.02em;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.section-label {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.regions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.region-btn {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--red);
+  background: #fff;
+  color: var(--red);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.region-btn:hover { background: var(--red-soft); }
+.region-btn[aria-pressed="true"] {
+  background: var(--red);
+  color: #fff;
+}
+.region-btn:focus-visible {
+  outline: 3px solid var(--red-dark);
+  outline-offset: 2px;
+}
+.region-btn .count {
+  font-weight: 400;
+  opacity: 0.8;
+  margin-left: 4px;
+}
+
+.status {
+  margin: 28px 0 14px;
+  color: var(--muted);
+}
+.status.empty {
+  padding: 28px 20px;
+  text-align: center;
+  background: var(--red-soft);
+  border-radius: 12px;
+  color: var(--red-dark);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--red);
+  border-radius: 12px;
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(214, 40, 57, 0.06);
+}
+.card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.kind {
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--red-dark);
+  background: var(--red-soft);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+.card p {
+  margin: 0;
+  color: var(--ink);
+}
+.source {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.source a { color: var(--red-dark); }
+
+@media (max-width: 480px) {
+  .hero { padding: 36px 16px 30px; }
+  main { padding: 22px 16px 48px; }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>연휴때 어디갈까</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="intro">연말 연초 때 뭐할지 고민될 때</p>
+    <h1>연휴때 어디갈까</h1>
+  </header>
+
+  <main>
+    <section aria-labelledby="region-label">
+      <h2 id="region-label" class="section-label">지역을 골라 보세요</h2>
+      <div id="regions" class="regions" role="group" aria-label="지역 선택"></div>
+    </section>
+
+    <section aria-live="polite">
+      <p id="status" class="status"></p>
+      <div id="cards" class="cards"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

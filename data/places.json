@@ -1,0 +1,115 @@
+{
+  "regions": [
+    { "id": "seoul", "name": "서울" },
+    { "id": "busan", "name": "부산" },
+    { "id": "gangneung", "name": "강릉" },
+    { "id": "jeju", "name": "제주도" }
+  ],
+  "places": [
+    {
+      "region": "seoul",
+      "name": "경복궁",
+      "desc": "조선 태조가 1395년에 지은 궁궐",
+      "kind": "궁궐",
+      "source": "https://mediahub.seoul.go.kr/archives/179422"
+    },
+    {
+      "region": "seoul",
+      "name": "남산",
+      "desc": "해발 265m, 서울을 한눈에 내려다보는 산",
+      "kind": "산",
+      "source": "https://mediahub.seoul.go.kr/archives/179422"
+    },
+    {
+      "region": "seoul",
+      "name": "N서울타워",
+      "desc": "남산 위에서 서울 전경을 보는 전망 타워",
+      "kind": "전망대",
+      "source": "https://mediahub.seoul.go.kr/archives/179422"
+    },
+    {
+      "region": "seoul",
+      "name": "국립중앙박물관",
+      "desc": "한국관광 100선에 꼽힌 국내 대표 박물관",
+      "kind": "박물관",
+      "source": "https://www.wikitree.co.kr/articles/1022222"
+    },
+    {
+      "region": "seoul",
+      "name": "한강공원",
+      "desc": "한국관광 100선에 꼽힌 서울의 강변 공원",
+      "kind": "공원",
+      "source": "https://www.wikitree.co.kr/articles/1022222"
+    },
+    {
+      "region": "busan",
+      "name": "해운대해수욕장",
+      "desc": "부산을 대표하는 넓은 백사장 해수욕장",
+      "kind": "해변",
+      "source": "https://www.wikitree.co.kr/articles/393423"
+    },
+    {
+      "region": "busan",
+      "name": "태종대",
+      "desc": "바다를 끼고 걷는 부산의 해안 절벽 명소",
+      "kind": "해안",
+      "source": "https://www.wikitree.co.kr/articles/393423"
+    },
+    {
+      "region": "busan",
+      "name": "감천문화마을",
+      "desc": "알록달록한 집들이 계단식으로 이어진 마을",
+      "kind": "마을",
+      "source": "https://www.wikitree.co.kr/articles/393423"
+    },
+    {
+      "region": "busan",
+      "name": "송도해수욕장",
+      "desc": "한국관광 100선에 꼽힌 부산의 해수욕장",
+      "kind": "해변",
+      "source": "https://www.wikitree.co.kr/articles/393423"
+    },
+    {
+      "region": "busan",
+      "name": "자갈치시장",
+      "desc": "부산 바다의 먹거리를 만나는 대표 수산시장",
+      "kind": "시장",
+      "source": "https://www.wikitree.co.kr/articles/393423"
+    },
+    {
+      "region": "gangneung",
+      "name": "경포해수욕장",
+      "desc": "길이 6km 백사장이 펼쳐진 강릉의 대표 해변",
+      "kind": "해변",
+      "source": "https://v.daum.net/v/BNW6Wxo953"
+    },
+    {
+      "region": "gangneung",
+      "name": "경포대",
+      "desc": "경포호를 내려다보는 강릉의 대표 누각",
+      "kind": "누각",
+      "source": "https://viva100.com/article/20260507501136"
+    },
+    {
+      "region": "gangneung",
+      "name": "안목해변",
+      "desc": "카페거리와 함께 즐기는 강릉의 바닷가",
+      "kind": "해변",
+      "source": "https://viva100.com/article/20260507501136"
+    },
+    {
+      "region": "gangneung",
+      "name": "정동진 모래시계공원",
+      "desc": "드라마 촬영지로 유명한 해돋이 명소",
+      "kind": "공원",
+      "source": "https://v.daum.net/v/BNW6Wxo953"
+    },
+    {
+      "region": "gangneung",
+      "name": "오죽헌",
+      "desc": "율곡 이이와 인연이 깊은 조선시대 유적",
+      "kind": "유적",
+      "source": "https://v.daum.net/v/BNW6Wxo953"
+    }
+  ]
+}
