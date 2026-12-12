@@ -1,14 +1,14 @@
 /* 색은 모두 여기 변수에서만 정한다: 빨강 하나 + 중립 회색 */
 :root {
-  --red: #d62839;
-  --red-dark: #a81d2b;
-  --red-soft: #fdecee;
-  --ink: #2a1c1d;
-  --muted: #7a6a6b;
-  --bg: #fffaf9;
+  --brand: #0e7c86;
+  --brand-dark: #0a5c64;
+  --brand-soft: #eaf7f7;
+  --ink: #16282b;
+  --muted: #5a6f72;
+  --bg: #f7fcfc;
   --card: #ffffff;
-  --line: #f0dcdd;
-  --shadow: 0 2px 8px rgba(214, 40, 57, 0.08);
+  --line: #d5e8ea;
+  --shadow: 0 2px 8px rgba(14, 124, 134, 0.1);
 }
 
 * { box-sizing: border-box; }
@@ -23,7 +23,7 @@ body {
 
 /* 머리글 */
 .hero {
-  background: var(--red);
+  background: var(--brand);
   color: #fff;
   padding: 48px 20px 40px;
   text-align: center;
@@ -55,17 +55,17 @@ main {
   font-weight: 600;
   padding: 10px 18px;
   border-radius: 999px;
-  border: 2px solid var(--red);
+  border: 2px solid var(--brand);
   background: #fff;
-  color: var(--red);
+  color: var(--brand);
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
 }
-.region-btn:hover { background: var(--red-soft); }
-.region-btn[aria-pressed="true"] { background: var(--red); color: #fff; }
+.region-btn:hover { background: var(--brand-soft); }
+.region-btn[aria-pressed="true"] { background: var(--brand); color: #fff; }
 .region-btn:focus-visible,
 .card:focus-visible {
-  outline: 3px solid var(--red-dark);
+  outline: 3px solid var(--brand-dark);
   outline-offset: 2px;
 }
 .region-btn .count { font-weight: 400; opacity: 0.8; margin-left: 4px; }
@@ -75,9 +75,9 @@ main {
 .status.empty {
   padding: 20px;
   text-align: center;
-  background: var(--red-soft);
+  background: var(--brand-soft);
   border-radius: 12px;
-  color: var(--red-dark);
+  color: var(--brand-dark);
 }
 
 /* 카드 목록 + 지도 */
@@ -104,17 +104,17 @@ main {
   column-gap: 12px;
   background: var(--card);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--red);
+  border-left: 4px solid var(--brand);
   border-radius: 12px;
   padding: 14px 16px;
   box-shadow: var(--shadow);
   cursor: pointer;
   transition: border-color 0.15s, background 0.15s, transform 0.15s;
 }
-.card:hover { background: var(--red-soft); }
+.card:hover { background: var(--brand-soft); }
 .card.active {
-  background: var(--red-soft);
-  border-color: var(--red-dark);
+  background: var(--brand-soft);
+  border-color: var(--brand-dark);
   transform: translateX(2px);
 }
 .card .num {
@@ -122,21 +122,21 @@ main {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--red);
+  background: var(--brand);
   color: #fff;
   font-weight: 700;
   display: grid;
   place-items: center;
 }
-.card.active .num { background: var(--red-dark); }
+.card.active .num { background: var(--brand-dark); }
 .card h3 { margin: 0; font-size: 1.1rem; }
 .kind {
   justify-self: start;
   margin: 4px 0;
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--red-dark);
-  background: var(--red-soft);
+  color: var(--brand-dark);
+  background: var(--brand-soft);
   border: 1px solid var(--line);
   padding: 1px 10px;
   border-radius: 999px;
@@ -144,7 +144,7 @@ main {
 .card.active .kind { background: #fff; }
 .card p { margin: 0; font-size: 0.95rem; }
 .source { grid-column: 2; margin-top: 8px; font-size: 0.8rem; }
-.source a { color: var(--red-dark); }
+.source a { color: var(--brand-dark); }
 
 /* 지도 */
 .map-wrap { position: sticky; top: 16px; }
@@ -153,8 +153,8 @@ main {
   border-radius: 12px;
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
-  background: var(--red-soft);
-  color: var(--red-dark);
+  background: var(--brand-soft);
+  color: var(--brand-dark);
 }
 .map-fail { display: grid; place-items: center; height: 100%; padding: 20px; text-align: center; }
 
@@ -166,7 +166,7 @@ main {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--red);
+  background: var(--brand);
   color: #fff;
   font-weight: 700;
   font-size: 13px;
@@ -175,11 +175,11 @@ main {
   transition: transform 0.15s, background 0.15s;
 }
 .pin.dot { width: 14px; height: 14px; }
-.pin.active { background: var(--red-dark); transform: scale(1.3); }
+.pin.active { background: var(--brand-dark); transform: scale(1.3); }
 
 .leaflet-popup-content { margin: 12px 14px; color: var(--ink); }
 .popup-title { font-weight: 700; margin-bottom: 2px; }
-.popup-kind { font-size: 0.75rem; color: var(--red-dark); font-weight: 700; }
+.popup-kind { font-size: 0.75rem; color: var(--brand-dark); font-weight: 700; }
 
 /* 좁은 화면: 지도가 위, 카드가 아래 */
 @media (max-width: 800px) {
