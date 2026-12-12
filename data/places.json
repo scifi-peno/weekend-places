@@ -226,6 +226,51 @@
       "source": "https://m.go.seoul.co.kr/news/2019/03/27/20190327017001",
       "lat": 37.6652,
       "lng": 126.7483
+    },
+    {
+      "region": "jeju",
+      "name": "성산일출봉",
+      "desc": "바다 위로 솟은 분화구 모양의 일출 명소",
+      "kind": "산",
+      "source": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500349",
+      "lat": 33.4585,
+      "lng": 126.9423
+    },
+    {
+      "region": "jeju",
+      "name": "한라산",
+      "desc": "남한에서 가장 높은 해발 1,947m 화산",
+      "kind": "산",
+      "source": "https://ko.wikipedia.org/wiki/%ED%95%9C%EB%9D%BC%EC%82%B0",
+      "lat": 33.3617,
+      "lng": 126.5292
+    },
+    {
+      "region": "jeju",
+      "name": "협재해수욕장",
+      "desc": "에메랄드빛 바다와 비양도가 보이는 해변",
+      "kind": "해변",
+      "source": "https://ko.wikipedia.org/wiki/%ED%98%91%EC%9E%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5",
+      "lat": 33.3943,
+      "lng": 126.2399
+    },
+    {
+      "region": "jeju",
+      "name": "천지연폭포",
+      "desc": "높이 22m 절벽에서 떨어지는 폭포",
+      "kind": "폭포",
+      "source": "https://www.visitjeju.net/u/3au",
+      "lat": 33.2469,
+      "lng": 126.5544
+    },
+    {
+      "region": "jeju",
+      "name": "우도",
+      "desc": "소가 누운 모양이라 이름 붙은 제주 동쪽 섬",
+      "kind": "섬",
+      "source": "https://ko.wikipedia.org/wiki/%EC%9A%B0%EB%8F%84",
+      "lat": 33.5053,
+      "lng": 126.9558
     }
   ]
 }
