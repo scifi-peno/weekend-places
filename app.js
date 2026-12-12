@@ -2,19 +2,130 @@
   var regionsEl = document.getElementById("regions");
   var cardsEl = document.getElementById("cards");
   var statusEl = document.getElementById("status");
+  var mapEl = document.getElementById("map");
 
   var data = { regions: [], places: [] };
-  var selected = null;
+  var selected = null;       // 선택한 지역 id
+  var active = null;         // 강조 중인 장소
+  var map = null;
+  var markerLayer = null;
+  var markers = new Map();   // 장소 -> 지도 핀
+  var cards = new Map();     // 장소 -> 카드 요소
 
   function setStatus(text, isEmpty) {
     statusEl.textContent = text;
     statusEl.className = isEmpty ? "status empty" : "status";
   }
 
-  function countFor(regionId) {
-    return data.places.filter(function (p) { return p.region === regionId; }).length;
+  function placesOf(regionId) {
+    return data.places.filter(function (p) { return p.region === regionId; });
   }
 
+  /* ---------- 지도 ---------- */
+  function initMap() {
+    if (typeof L === "undefined") {
+      var msg = document.createElement("div");
+      msg.className = "map-fail";
+      msg.textContent = "지도를 불러오지 못했어요. 인터넷 연결을 확인해 주세요. (카드는 그대로 볼 수 있어요)";
+      mapEl.appendChild(msg);
+      return;
+    }
+    map = L.map(mapEl).setView([36.3, 127.8], 7);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+    markerLayer = L.layerGroup().addTo(map);
+  }
+
+  function popupFor(place) {
+    var box = document.createElement("div");
+    var title = document.createElement("div");
+    title.className = "popup-title";
+    title.textContent = place.name;
+    var kind = document.createElement("div");
+    kind.className = "popup-kind";
+    kind.textContent = place.kind;
+    var desc = document.createElement("div");
+    desc.textContent = place.desc;
+    box.appendChild(title);
+    box.appendChild(kind);
+    box.appendChild(desc);
+    return box;
+  }
+
+  function pinEl(marker) {
+    var el = marker.getElement();
+    return el ? el.firstChild : null;
+  }
+
+  // numbered=true: 카드 번호와 같은 번호 핀, false: 전체 보기용 작은 점
+  function drawMarkers(list, numbered) {
+    markers.clear();
+    if (!map) return;
+    markerLayer.clearLayers();
+    list.forEach(function (place, i) {
+      var html = numbered ? '<span class="pin">' + (i + 1) + "</span>" : '<span class="pin dot"></span>';
+      var size = numbered ? 28 : 14;
+      var marker = L.marker([place.lat, place.lng], {
+        title: place.name,
+        icon: L.divIcon({ className: "pin-wrap", html: html, iconSize: [size, size], iconAnchor: [size / 2, size / 2] })
+      });
+      marker.bindPopup(popupFor(place), { offset: [0, -size / 2] });
+      marker.on("click", function () { onMarkerClick(place); });
+      marker.addTo(markerLayer);
+      markers.set(place, marker);
+    });
+  }
+
+  function fitTo(list, region) {
+    if (!map) return;
+    if (list.length === 0) {
+      map.setView(region.center, region.zoom);
+    } else if (list.length === 1) {
+      map.setView([list[0].lat, list[0].lng], 14);
+    } else {
+      map.fitBounds(L.latLngBounds(list.map(function (p) { return [p.lat, p.lng]; })), {
+        padding: [40, 40],
+        maxZoom: 14
+      });
+    }
+  }
+
+  /* ---------- 강조(카드 ↔ 핀) ---------- */
+  function setActive(place, opts) {
+    opts = opts || {};
+    if (active) {
+      var oldCard = cards.get(active);
+      if (oldCard) oldCard.classList.remove("active");
+      var oldMarker = markers.get(active);
+      if (oldMarker && pinEl(oldMarker)) pinEl(oldMarker).classList.remove("active");
+    }
+    active = place;
+    if (!place) return;
+
+    var card = cards.get(place);
+    var marker = markers.get(place);
+    if (card) {
+      card.classList.add("active");
+      if (opts.scrollCard) card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+    if (marker) {
+      if (pinEl(marker)) pinEl(marker).classList.add("active");
+      if (opts.flyTo && map) map.flyTo([place.lat, place.lng], Math.max(map.getZoom(), 14), { duration: 0.6 });
+      marker.openPopup();
+    }
+  }
+
+  function onMarkerClick(place) {
+    if (selected !== place.region) {
+      selectRegion(place.region, place);   // 전체 보기에서 점을 누르면 그 지역으로 이동
+    } else {
+      setActive(place, { scrollCard: true });
+    }
+  }
+
+  /* ---------- 화면 ---------- */
   function renderRegions() {
     regionsEl.textContent = "";
     data.regions.forEach(function (r) {
@@ -25,20 +136,23 @@
       btn.appendChild(document.createTextNode(r.name));
       var count = document.createElement("span");
       count.className = "count";
-      count.textContent = countFor(r.id);
+      count.textContent = placesOf(r.id).length;
       btn.appendChild(count);
-      btn.addEventListener("click", function () {
-        selected = r.id;
-        renderRegions();
-        renderCards();
-      });
+      btn.addEventListener("click", function () { selectRegion(r.id); });
       regionsEl.appendChild(btn);
     });
   }
 
-  function makeCard(place) {
+  function makeCard(place, index) {
     var card = document.createElement("article");
     card.className = "card";
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", place.name + " 지도에서 보기");
+
+    var num = document.createElement("span");
+    num.className = "num";
+    num.textContent = index + 1;
 
     var title = document.createElement("h3");
     title.textContent = place.name;
@@ -57,33 +171,65 @@
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = "참고한 곳";
+    link.addEventListener("click", function (e) { e.stopPropagation(); });
     src.appendChild(link);
 
+    card.appendChild(num);
     card.appendChild(title);
     card.appendChild(kind);
     card.appendChild(desc);
     card.appendChild(src);
+
+    function choose() { setActive(place, { flyTo: true }); }
+    card.addEventListener("click", choose);
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); }
+    });
     return card;
   }
 
-  function renderCards() {
+  function showAll() {
     cardsEl.textContent = "";
-    if (!selected) {
-      setStatus("", false);
-      return;
+    cards.clear();
+    active = null;
+    if (map) map.invalidateSize();
+    drawMarkers(data.places, false);
+    if (map && data.places.length) {
+      map.fitBounds(L.latLngBounds(data.places.map(function (p) { return [p.lat, p.lng]; })), { padding: [30, 30] });
     }
-    var region = data.regions.find(function (r) { return r.id === selected; });
-    var places = data.places.filter(function (p) { return p.region === selected; });
+    setStatus("위에서 지역을 하나 골라 보세요.", true);
+  }
 
-    if (places.length === 0) {
+  function selectRegion(id, focusPlace) {
+    selected = id;
+    renderRegions();
+    cardsEl.textContent = "";
+    cards.clear();
+    active = null;
+
+    var region = data.regions.find(function (r) { return r.id === id; });
+    var list = placesOf(id);
+
+    if (list.length === 0) {
       setStatus(region.name + " 장소는 아직 준비 중이에요.", true);
-      return;
+    } else {
+      setStatus(region.name + " 갈 만한 곳 " + list.length + "곳", false);
     }
-    setStatus(region.name + " 갈 만한 곳 " + places.length + "곳", false);
-    places.forEach(function (p) { cardsEl.appendChild(makeCard(p)); });
+    list.forEach(function (p, i) {
+      var card = makeCard(p, i);
+      cards.set(p, card);
+      cardsEl.appendChild(card);
+    });
+
+    // 카드가 채워지면 지도 폭이 바뀌므로, 크기를 다시 잰 뒤에 핀과 범위를 맞춘다
+    if (map) map.invalidateSize();
+    drawMarkers(list, true);
+    fitTo(list, region);
+    if (focusPlace) setActive(focusPlace, { scrollCard: true });
   }
 
   function init() {
+    initMap();
     setStatus("불러오는 중…", false);
     fetch("data/places.json")
       .then(function (res) {
@@ -93,7 +239,7 @@
       .then(function (json) {
         data = json;
         renderRegions();
-        setStatus("위에서 지역을 하나 골라 보세요.", true);
+        showAll();
       })
       .catch(function () {
         setStatus(
