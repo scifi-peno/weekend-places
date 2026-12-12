@@ -12,6 +12,45 @@
   var markers = new Map();   // 장소 -> 지도 핀
   var cards = new Map();     // 장소 -> 카드 요소
 
+  /* ---------- 오늘 날짜와 다가오는 쉬는 날 ---------- */
+  // 직접 관리하는 목록이다. 지난 날은 건너뛰고, 목록이 끝나면 D-day 줄을 숨긴다.
+  var HOLIDAYS = [
+    { name: "크리스마스", date: "2026-12-25" },
+    { name: "신정", date: "2027-01-01" },
+    { name: "설날", date: "2027-02-06" },
+    { name: "삼일절", date: "2027-03-01" },
+    { name: "어린이날", date: "2027-05-05" }
+  ];
+
+  function dayOnly(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+
+  function renderToday() {
+    var now = dayOnly(new Date());
+    var todayEl = document.getElementById("today");
+    var countEl = document.getElementById("countdown");
+    todayEl.textContent = "오늘 " + now.toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "long" });
+
+    var next = null;
+    for (var i = 0; i < HOLIDAYS.length; i++) {
+      var p = HOLIDAYS[i].date.split("-");
+      var when = new Date(+p[0], +p[1] - 1, +p[2]);
+      if (when >= now) { next = { name: HOLIDAYS[i].name, when: when }; break; }
+    }
+    if (!next) { countEl.hidden = true; return; }
+
+    var diff = Math.round((next.when - now) / 86400000);
+    var dateText = next.when.toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "short" });
+    countEl.textContent = "";
+    var badge = document.createElement("span");
+    badge.className = "dday";
+    badge.textContent = diff === 0 ? "D-DAY" : "D-" + diff;
+    countEl.appendChild(badge);
+    countEl.appendChild(document.createTextNode(
+      diff === 0 ? " 오늘은 " + next.name + "! 어디로 갈까요?" : " " + next.name + "까지 (" + dateText + ")"
+    ));
+    countEl.hidden = false;
+  }
+
   function setStatus(text, isEmpty) {
     statusEl.textContent = text;
     statusEl.className = isEmpty ? "status empty" : "status";
@@ -128,6 +167,17 @@
   /* ---------- 화면 ---------- */
   function renderRegions() {
     regionsEl.textContent = "";
+    var all = document.createElement("button");
+    all.type = "button";
+    all.className = "region-btn";
+    all.setAttribute("aria-pressed", String(selected === null));
+    all.appendChild(document.createTextNode("전체"));
+    var allCount = document.createElement("span");
+    allCount.className = "count";
+    allCount.textContent = data.places.length;
+    all.appendChild(allCount);
+    all.addEventListener("click", showAll);
+    regionsEl.appendChild(all);
     data.regions.forEach(function (r) {
       var btn = document.createElement("button");
       btn.type = "button";
@@ -195,6 +245,8 @@
   }
 
   function showAll() {
+    selected = null;
+    renderRegions();
     cardsEl.textContent = "";
     cards.clear();
     active = null;
@@ -203,7 +255,7 @@
     if (map && data.places.length) {
       map.fitBounds(L.latLngBounds(data.places.map(function (p) { return [p.lat, p.lng]; })), { padding: [30, 30] });
     }
-    setStatus("위에서 지역을 하나 골라 보세요.", true);
+    setStatus("↑ 가고 싶은 지역을 눌러 보세요. 갈 만한 곳이 카드와 지도에 나와요. (지도의 점은 전체 " + data.places.length + "곳)", true);
   }
 
   function selectRegion(id, focusPlace) {
@@ -235,6 +287,7 @@
   }
 
   function init() {
+    renderToday();
     initMap();
     setStatus("불러오는 중…", false);
     fetch("data/places.json")

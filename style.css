@@ -1,4 +1,4 @@
-/* 색은 모두 여기 변수에서만 정한다: 빨강 하나 + 중립 회색 */
+/* 색은 모두 여기 변수에서만 정한다: 청록 하나 + 중립 회색 */
 :root {
   --brand: #0e7c86;
   --brand-dark: #0a5c64;
@@ -23,9 +23,9 @@ body {
 
 /* 머리글 */
 .hero {
-  background: var(--brand);
+  background: linear-gradient(160deg, var(--brand-dark) 0%, var(--brand) 70%);
   color: #fff;
-  padding: 48px 20px 40px;
+  padding: 44px 20px 36px;
   text-align: center;
 }
 .intro { margin: 0 0 8px; font-size: 1rem; opacity: 0.92; }
@@ -33,6 +33,27 @@ body {
   margin: 0;
   font-size: clamp(2rem, 6vw, 3rem);
   letter-spacing: -0.02em;
+}
+.today { margin: 14px 0 0; font-size: 0.95rem; opacity: 0.92; }
+.countdown {
+  display: inline-block;
+  margin: 10px 0 0;
+  padding: 8px 18px 8px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-weight: 600;
+}
+.countdown[hidden] { display: none; }
+.dday {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--brand-dark);
+  font-weight: 800;
+  letter-spacing: 0.02em;
 }
 
 main {
@@ -42,10 +63,23 @@ main {
 }
 
 .section-label {
-  margin: 0 0 12px;
-  font-size: 0.95rem;
-  color: var(--muted);
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+.step {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.85rem;
 }
 
 /* 지역 버튼 */
@@ -53,7 +87,8 @@ main {
 .region-btn {
   font: inherit;
   font-weight: 600;
-  padding: 10px 18px;
+  min-height: 44px;
+  padding: 10px 20px;
   border-radius: 999px;
   border: 2px solid var(--brand);
   background: #fff;
@@ -73,7 +108,8 @@ main {
 /* 안내 문구 */
 .status { margin: 24px 0 14px; color: var(--muted); min-height: 1.5em; }
 .status.empty {
-  padding: 20px;
+  padding: 18px 20px;
+  font-weight: 600;
   text-align: center;
   background: var(--brand-soft);
   border-radius: 12px;

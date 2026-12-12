@@ -15,11 +15,13 @@
   <header class="hero">
     <p class="intro">아무튼 여행</p>
     <h1>연휴때 어디갈까</h1>
+    <p id="today" class="today"></p>
+    <p id="countdown" class="countdown" aria-live="polite"></p>
   </header>
 
   <main>
     <section aria-labelledby="region-label">
-      <h2 id="region-label" class="section-label">지역을 골라 보세요</h2>
+      <h2 id="region-label" class="section-label"><span class="step">1</span>어디로 갈까요? 지역을 골라 보세요</h2>
       <div id="regions" class="regions" role="group" aria-label="지역 선택"></div>
     </section>
 
