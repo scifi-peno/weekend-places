@@ -28,6 +28,15 @@
       "zoom": 10
     },
     {
+      "id": "ilsan",
+      "name": "고양 일산",
+      "center": [
+        37.662,
+        126.764
+      ],
+      "zoom": 13
+    },
+    {
       "id": "jeju",
       "name": "제주도",
       "center": [
@@ -172,6 +181,51 @@
       "source": "https://v.daum.net/v/BNW6Wxo953",
       "lat": 37.7787,
       "lng": 128.8795
+    },
+    {
+      "region": "ilsan",
+      "name": "일산호수공원",
+      "desc": "산책로가 호수를 따라 이어진 인공 호수공원",
+      "kind": "공원",
+      "source": "https://m.go.seoul.co.kr/news/2019/03/27/20190327017001",
+      "lat": 37.6588,
+      "lng": 126.7672
+    },
+    {
+      "region": "ilsan",
+      "name": "정발산공원",
+      "desc": "일산 도심 속 낮은 산에 자리한 공원",
+      "kind": "공원",
+      "source": "https://www.yugacrew.com/crewletter/ilsan-places-to-visit",
+      "lat": 37.6635,
+      "lng": 126.7775
+    },
+    {
+      "region": "ilsan",
+      "name": "아쿠아플라넷 일산",
+      "desc": "한류월드 일대에 있는 대형 아쿠아리움",
+      "kind": "아쿠아리움",
+      "source": "https://www.ktriptips.com/kor/tourspot/2456640",
+      "lat": 37.6639,
+      "lng": 126.7557
+    },
+    {
+      "region": "ilsan",
+      "name": "라페스타",
+      "desc": "고양관광특구에 속한 일산의 번화가",
+      "kind": "거리",
+      "source": "https://www.ktriptips.com/kor/tourspot/2456640",
+      "lat": 37.6608,
+      "lng": 126.769
+    },
+    {
+      "region": "ilsan",
+      "name": "킨텍스",
+      "desc": "국내 최대 규모의 전시컨벤션센터",
+      "kind": "전시장",
+      "source": "https://m.go.seoul.co.kr/news/2019/03/27/20190327017001",
+      "lat": 37.6652,
+      "lng": 126.7483
     }
   ]
 }
