@@ -9,6 +9,7 @@ const file = path.resolve(process.argv[2] || path.join(root, "data", "places.jso
 // 아직 데이터에 없는 칸이라 "있으면 검사"로 둔다. 모든 장소에 꼭 있어야 하면 true로 바꾼다.
 const REQUIRE_INDOOR = false;
 const REQUIRE_IMAGE = false;
+const DESC_MAX = 30;   // desc 최대 글자 수 (공백 포함)
 const PLACEHOLDER = "images/placeholder.svg";
 const IMAGE_EXT = /\.(png|jpe?g|gif|webp|avif|svg)$/i;
 
@@ -60,6 +61,9 @@ async function main() {
     else if (!regionIds.has(p.region)) fail(p, i, 'region "' + p.region + '"이 regions에 없어요');
     if (isBlank(p.name)) fail(p, i, "name이 비어 있어요");
     if (isBlank(p.desc)) fail(p, i, "desc가 비어 있어요");
+    else if (Array.from(p.desc.trim()).length > DESC_MAX) {
+      fail(p, i, "desc가 " + DESC_MAX + "자를 넘어요 (" + Array.from(p.desc.trim()).length + "자): " + p.desc);
+    }
 
     if (p.indoor === undefined) {
       if (REQUIRE_INDOOR) fail(p, i, "indoor가 없어요 (true 또는 false)");
