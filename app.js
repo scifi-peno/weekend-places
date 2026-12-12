@@ -180,7 +180,13 @@
     card.appendChild(desc);
     card.appendChild(src);
 
-    function choose() { setActive(place, { flyTo: true }); }
+    function choose() {
+      setActive(place, { flyTo: true });
+      // 좁은 화면(휴대폰)은 지도가 카드 위에 있으니, 지도가 보이도록 스크롤한다
+      if (window.matchMedia("(max-width: 800px)").matches) {
+        mapEl.scrollIntoView({ block: "center" });
+      }
+    }
     card.addEventListener("click", choose);
     card.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); }
